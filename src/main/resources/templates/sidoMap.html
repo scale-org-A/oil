@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-bs-theme="auto"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}">
+<th:block layout:fragment="css">
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+</th:block>
+<body>
+<th:block layout:fragment="header">
+    <div th:insert="~{fragments/loginHeader::header}"></div>
+</th:block>
+<th:block layout:fragment="svg">
+    <div th:insert="~{svg/dashboardSvg::svg}"></div>
+</th:block>
+<th:block layout:fragment="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="sidebar border border-right col-md-3 col-lg-2 p-0 bg-body-tertiary">
+                <div class="offcanvas-md offcanvas-end bg-body-tertiary" tabindex="-1" id="sidebarMenu"
+                     aria-labelledby="sidebarMenuLabel">
+                    <div class="offcanvas-header">
+                        <h5 class="offcanvas-title" id="sidebarMenuLabel">Company name</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"
+                                data-bs-target="#sidebarMenu"
+                                aria-label="Close"></button>
+                    </div>
+                    <div class="offcanvas-body d-md-flex flex-column p-0 pt-lg-3 overflow-y-auto">
+                        <ul class="nav flex-column">
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2">지역 별 저렴한 주유소</h1>
+                </div>
+
+                <div class="row g-3 align-items-center mb-4">
+                    <div class="col-auto">
+                        <label for="areaCode" class="col-form-label">지역 선택:</label>
+                    </div>
+                    <div class="col-auto">
+                        <select id="areaCode" class="form-select" onchange="updateSubAreas();">
+                            <option value="01" selected>서울</option>
+                            <option value="02">경기</option>
+                            <option value="03">강원</option>
+                            <option value="04">충북</option>
+                            <option value="05">충남</option>
+                            <option value="06">전북</option>
+                            <option value="07">전남</option>
+                            <option value="08">경북</option>
+                            <option value="09">경남</option>
+                            <option value="10">부산</option>
+                            <option value="11">제주</option>
+                            <option value="14">대구</option>
+                            <option value="15">인천</option>
+                            <option value="16">광주</option>
+                            <option value="17">대전</option>
+                            <option value="18">울산</option>
+                            <option value="19">세종</option>
+                        </select>
+                    </div>
+                    <div class="col-auto">
+                        <label for="subAreaCode" class="col-form-label">세부 지역 선택:</label>
+                    </div>
+                    <div class="col-auto">
+                        <select id="subAreaCode" class="form-select">
+                            <!-- 세부 지역 옵션은 JavaScript를 통해 동적으로 생성됩니다 -->
+                        </select>
+                    </div>
+                    <div class="col-auto">
+                        <label for="productCode" class="col-form-label">기름 종류:</label>
+                    </div>
+                    <div class="col-auto">
+                        <select id="productCode" class="form-select">
+                            <option value="B027" selected>휘발유</option>
+                            <option value="D047">경유</option>
+                            <option value="B034">고급휘발유</option>
+                            <option value="K015">LPG</option>
+                        </select>
+                    </div>
+                    <div class="col-auto">
+                        <button onclick="updateData()" class="btn btn-primary">데이터 업데이트</button>
+                    </div>
+                </div>
+
+                <div id="map" style="width:100%;height:500px;" class="shadow-sm p-3 mb-5 bg-body rounded"></div>
+                <div id="rankTableContainer"></div>
+            </main>
+        </div>
+    </div>
+</th:block>
+<th:block layout:fragment="script">
+    <script type="text/javascript"
+            src="//dapi.kakao.com/v2/maps/sdk.js?appkey=26aaaddcab04c14345279f233d6c24d1"></script>
+    <script th:src="@{/assets/js/subAreas.js}"></script>
+    <script th:src="@{/js/kakaoMap.js}"></script>
+</th:block>
+</body>
+</html>
